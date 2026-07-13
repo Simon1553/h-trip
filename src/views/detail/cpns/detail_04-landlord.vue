@@ -13,7 +13,7 @@
             <div class="info">
               <div class="name">{{ landlord.hotelName }}</div>
               <div class="tags">
-                <template v-for="(item, index) in landlord.hotelTags">
+                <template v-for="(item, index) in landlord.hotelTags" :key="index">
                   <div class="item" :style="{ color: item.tagText.color }">
                     <span>{{ item.tagText.text }}</span>
                     <span v-if="index !== landlord.hotelTags.length - 1" class="divider">|</span>
@@ -27,7 +27,7 @@
           </div>
         </div>
         <div class="bottom">
-          <template v-for="(item, index) in landlord.hotelSummary">
+          <template v-for="(item, index) in landlord.hotelSummary" :key="index">
             <div class="item">
               <div class="title">{{ item.title }}</div>
               <div class="score">{{ item.introduction }}</div>
@@ -36,7 +36,7 @@
           </template>
         </div>
       </div>
-    </detail-section>>
+    </detail-section>
   </div>
 </template>
 

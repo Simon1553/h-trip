@@ -1,5 +1,5 @@
 <template>
-  <div class="home">
+  <div class="home" >
     <home-nav-bar/>
     <div class="banner">
       <img src="@/assets/img/home/banner.webp" alt="">
@@ -14,6 +14,10 @@
     <!-- <button @click="moreBtnClick">加载更多</button> -->
   </div>
 </template>
+
+<!-- <script>
+  export default {name: "home"}
+</script> -->
 
 <script setup>
 import {ref, watch} from 'vue'
@@ -81,6 +85,9 @@ homeStore.fetchHouselistData()
 // useScroll(() => {
 //   homeStore.fetchHouselistData()
 // })
+
+// 监听滚动到底部
+// const homeRef = ref(null)
 const {isReachBottom, scrollTop} = useScroll()
 watch(isReachBottom, (newValue) => {
   if (newValue) {
@@ -105,8 +112,12 @@ const inShowSearchBar = computed(() => {
 
 <style lang="less" scoped>
   .home {
+    // height: 100vh;
+    // overflow: auto;
+    // box-sizing: border-box;
     padding-bottom: 60px;
   }
+
   .banner {
     img {
       width: 100%;

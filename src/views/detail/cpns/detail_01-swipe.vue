@@ -1,15 +1,15 @@
 <template>
   <div class="swipe">
     <van-swipe class="swipe-list" :autoplay="3000" indicator-color="white">
-      <template v-for="(item, index) in swipeData">
+      <template v-for="(item, index) in swipeData" :key="index">
         <van-swipe-item class="item">
           <img :src="item.url" alt="">
         </van-swipe-item>
       </template>
-      <template #indicator="{active, total}">
+      <template #indicator="{active}">
         <!-- <div class="indicator">{{active}}/{{swipeData.length}}-{{ total }}</div> -->
         <div class="indicator">
-          <template v-for="(value, key, index) in swipeGroup" :key="key">
+          <template v-for="(value, key, index) in swipeGroup" :key="index">
             <span class="item" :class="{active: swipeData[active]?.enumPictureCategory == key}">
               <span class="text">{{ getName(value[0].title) }}</span>
               <span class="count" v-if="swipeData[active]?.enumPictureCategory == key">

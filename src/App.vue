@@ -1,8 +1,13 @@
 <template>
   <div class="app">
-    <router-view/>
     <!-- <tab-bar v-if="!route.meta.hideTabBar"/> -->
-    <tab-bar v-if="!route.meta.hideTabBar"/>
+     <!-- home匹配的是name属性 -->
+     <router-view v-slot="props">
+      <keep-alive include="home">
+        <component :is="props.Component"></component>
+      </keep-alive>
+     </router-view>
+    <tab-bar v-show="!route.meta.hideTabBar"/>
     <loading />
     <!-- <tab-bar/> -->
   </div>
